@@ -40,7 +40,7 @@ collections:
       - { label: Published, field: draft, pattern: false }
     fields:
       - { label: Title, name: title, widget: string }
-      - { label: Date, name: date, widget: datetime }
+      - { label: Date, name: date, widget: datetime, format: 'YYYY-MM-DDTHH:mm:ssZ' }   # keep the timezone, or Hugo may treat the post as future-dated and hide it
       - { label: Draft, name: draft, widget: boolean, default: true, hint: 'Drafts are not shown on the live site' }
       - { label: Description, name: description, widget: text, required: false, hint: 'Short summary shown in post lists and link previews' }
       - { label: Featured image, name: featured_image, widget: image, required: false, hint: 'Header image for the post' }
@@ -50,6 +50,30 @@ collections:
 
   - name: pages
     label: Pages
+    label_singular: Page
+    description: 'Standalone pages such as About or Team. A page saved as "team" is served at /team/.'
+    folder: content/pages
+    format: toml-frontmatter
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}}{{draft | ternary(" (draft)", "")}}'
+    sortable_fields: [weight, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Draft, name: draft, widget: boolean, default: false, hint: 'Drafts are not shown on the live site' }
+      - label: Show in top menu
+        name: menus
+        widget: select
+        multiple: true
+        required: false
+        default: [main]
+        options: [{ label: 'Top menu', value: main }]
+        hint: 'Select "Top menu" to add this page to the navigation bar; clear it to hide the page from the menu'
+      - { label: Menu order, name: weight, widget: number, value_type: int, default: 50, required: false, hint: 'Lower numbers appear further left (Posts is 10, About is 20)' }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: site
+    label: Site
     files:
       - name: home
         label: Home page intro
@@ -58,10 +82,3 @@ collections:
         fields:
           - { label: Title, name: title, widget: string }
           - { label: Intro text, name: body, widget: markdown }
-      - name: about
-        label: About
-        file: content/about.md
-        format: toml-frontmatter
-        fields:
-          - { label: Title, name: title, widget: string }
-          - { label: Body, name: body, widget: markdown }

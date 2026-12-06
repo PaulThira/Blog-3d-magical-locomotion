@@ -1,6 +1,6 @@
 +++
 title = "My start with Unity"
-date = 2026-12-06T19:50:00.000
+date = 2026-12-06T19:50:00+02:00
 draft = false
 description = "How I started using unity and what were my initial skillsets before starting 3D Locomotion"
 featured_image = ""

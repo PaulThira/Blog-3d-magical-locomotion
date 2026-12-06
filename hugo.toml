@@ -6,17 +6,34 @@ theme = 'ananke'
 [pagination]
   pagerSize = 10
 
+# Pages in content/pages/ are served at the site root: content/pages/about.md -> /about/
+[permalinks.page]
+  pages = '/:contentbasename/'
+
+# Don't publish a listing page at /pages/
+[[cascade]]
+  [cascade.build]
+    render = 'never'
+    list = 'never'
+  [cascade.target]
+    path = '{/pages}'
+    kind = 'section'
+
+# Use Ananke's plain page layout (no section label) for everything in content/pages/
+[[cascade]]
+  type = 'page'
+  [cascade.target]
+    path = '{/pages/**}'
+
+# "Posts" is fixed here; pages add themselves via `menus = ['main']` in their front matter
 [menus]
   [[menus.main]]
     name = 'Posts'
     pageRef = '/posts'
     weight = 10
-  [[menus.main]]
-    name = 'About'
-    pageRef = '/about'
-    weight = 20
 
 [params]
   description = 'Project log for the IAVR course at TU Darmstadt.'
   background_color_class = 'bg-dark-gray'
   recent_posts_number = 5
+  mainSections = ['posts']
