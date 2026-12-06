@@ -1,0 +1,67 @@
+# Sveltia CMS configuration — https://github.com/sveltia/sveltia-cms
+backend:
+  name: github
+  repo: PaulThira/Blog-3d-magical-locomotion
+  branch: main
+  commit_messages:
+    create: 'Create {{collection}} "{{slug}}"'
+    update: 'Update {{collection}} "{{slug}}"'
+    delete: 'Delete {{collection}} "{{slug}}"'
+    uploadMedia: 'Upload "{{path}}"'
+    deleteMedia: 'Delete "{{path}}"'
+
+site_url: https://paulthira.github.io/Blog-3d-magical-locomotion/
+display_url: https://paulthira.github.io/Blog-3d-magical-locomotion/
+logo_url: https://paulthira.github.io/Blog-3d-magical-locomotion/favicon.ico
+
+# Site-wide uploads (rarely needed: posts keep their images in their own folder)
+media_folder: static/images
+public_folder: /images
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: content/posts
+    path: '{{slug}}/index'          # each post is a folder: content/posts/<slug>/index.md
+    media_folder: ''                # images are stored next to the post
+    public_folder: ''
+    format: toml-frontmatter
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{title}} — {{date | date("YYYY-MM-DD")}}{{draft | ternary(" (draft)", "")}}'
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Published, field: draft, pattern: false }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Draft, name: draft, widget: boolean, default: true, hint: 'Drafts are not shown on the live site' }
+      - { label: Description, name: description, widget: text, required: false, hint: 'Short summary shown in post lists and link previews' }
+      - { label: Featured image, name: featured_image, widget: image, required: false, hint: 'Header image for the post' }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Show table of contents, name: toc, widget: boolean, default: false, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home page intro
+        file: content/_index.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Intro text, name: body, widget: markdown }
+      - name: about
+        label: About
+        file: content/about.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Body, name: body, widget: markdown }
