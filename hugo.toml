@@ -1,4 +1,4 @@
-baseURL = 'https://paulthira.github.io/iavr-blog/'
+baseURL = 'https://paulthira.github.io/Blog-3d-magical-locomotion/'
 locale = 'en-us'
 title = 'IAVR Project Blog'
 theme = 'ananke'
